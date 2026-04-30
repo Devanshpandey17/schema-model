@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= course.courseName %> | CourseHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <%- include('../partials/flash') %>
+
+    <div class="show-card">
+      <img src="<%= course.image %>" alt="<%= course.courseName %>" class="show-img" />
+      <div class="show-body">
+        <h1><%= course.courseName %></h1>
+        <div class="show-details">
+          <div class="detail-row">
+            <span class="detail-label">💰 Price</span>
+            <span class="detail-value">₹<%= course.price %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">⏱ Duration</span>
+            <span class="detail-value"><%= course.duration %></span>
+          </div>
+          <div class="detail-row">
+            <span class="detail-label">📅 Start Date</span>
+            <span class="detail-value"><%= new Date(course.courseStartDate).toLocaleDateString('en-IN', {weekday:'long', day:'numeric', month:'long', year:'numeric'}) %></span>
+          </div>
+        </div>
+
+        <div class="show-actions">
+          <a href="/courses" class="btn btn-outline">← Back</a>
+          <% if (currentUser) { %>
+            <a href="/courses/<%= course._id %>/edit" class="btn btn-secondary">Edit</a>
+            <form action="/courses/<%= course._id %>/delete?_method=DELETE" method="POST" onsubmit="return confirm('Delete this course?')">
+              <button type="submit" class="btn btn-danger">Delete</button>
+            </form>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

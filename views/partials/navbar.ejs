@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <a href="/courses" class="nav-brand">📚 CourseHub</a>
+  <div class="nav-links">
+    <a href="/courses">All Courses</a>
+    <% if (currentUser) { %>
+      <a href="/course/new" class="btn btn-outline">+ New Course</a>
+      <span class="user-name">👤 <%= currentUser.name %></span>
+      <a href="/logout" class="btn btn-danger">Logout</a>
+    <% } else { %>
+      <a href="/login" class="btn btn-outline">Login</a>
+      <a href="/register" class="btn btn-primary">Register</a>
+    <% } %>
+  </div>
+</nav>

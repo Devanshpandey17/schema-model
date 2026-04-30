@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All Courses | CourseHub</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <%- include('../partials/navbar') %>
+  <main class="container">
+    <%- include('../partials/flash') %>
+
+    <div class="page-header">
+      <h1>All Courses</h1>
+      <% if (currentUser) { %>
+        <a href="/course/new" class="btn btn-primary">+ Add Course</a>
+      <% } %>
+    </div>
+
+    <% if (courses.length === 0) { %>
+      <div class="empty-state">
+        <p>🎓 No courses available yet.</p>
+        <% if (currentUser) { %>
+          <a href="/course/new" class="btn btn-primary">Add First Course</a>
+        <% } %>
+      </div>
+    <% } else { %>
+      <div class="course-grid">
+        <% for (let course of courses) { %>
+          <div class="course-card">
+            <img src="<%= course.image %>" alt="<%= course.courseName %>" class="course-img" />
+            <div class="course-body">
+              <h3><%= course.courseName %></h3>
+              <div class="course-meta">
+                <span>💰 ₹<%= course.price %></span>
+                <span>⏱ <%= course.duration %></span>
+              </div>
+              <p class="course-date">📅 Starts: <%= new Date(course.courseStartDate).toLocaleDateString('en-IN', {day:'numeric', month:'short', year:'numeric'}) %></p>
+              <div class="card-actions">
+                <a href="/courses/<%= course._id %>" class="btn btn-outline">View</a>
+                <% if (currentUser) { %>
+                  <a href="/courses/<%= course._id %>/edit" class="btn btn-secondary">Edit</a>
+                  <form action="/courses/<%= course._id %>/delete?_method=DELETE" method="POST" class="inline-form" onsubmit="return confirm('Delete this course?')">
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                  </form>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        <% } %>
+      </div>
+    <% } %>
+  </main>
+</body>
+</html>
